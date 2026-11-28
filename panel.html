@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Panel de citas · Risalud</title>
+  <meta name="description" content="Panel privado para revisar solicitudes de cita de Risalud.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header><a href="index.html"><img src="assets/logo.png" alt="Risalud" width="589" height="396"></a><span>Panel profesional de citas</span></header>
+  <main>
+    <section class="auth-card" id="auth-view" aria-labelledby="access-title">
+      <p class="eyebrow">Acceso privado</p>
+      <h1 id="access-title">Revisión de citas</h1>
+      <p>Ingresa con el correo autorizado del consultorio. Los datos de los pacientes están protegidos y solo pueden ser consultados por el personal registrado.</p>
+      <form id="login-form" novalidate>
+        <label for="email">Correo profesional</label><input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="password">Contraseña</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+        <button type="submit">Ingresar</button>
+        <button type="button" class="secondary" id="activate">Activar acceso por primera vez</button>
+        <p class="form-status" id="auth-status" role="status"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="dashboard-head"><div><p class="eyebrow">Risalud</p><h1>Solicitudes de cita</h1><p id="account"></p></div><div class="head-actions"><button id="refresh" class="secondary">Actualizar</button><button id="logout">Cerrar sesión</button></div></div>
+      <div class="metrics" aria-label="Resumen de solicitudes">
+        <div><strong id="metric-pending">0</strong><span>Pendientes</span></div>
+        <div><strong id="metric-confirmed">0</strong><span>Confirmadas</span></div>
+        <div><strong id="metric-today">0</strong><span>Recibidas hoy</span></div>
+      </div>
+      <div class="toolbar"><label for="filter">Mostrar</label><select id="filter"><option value="">Todas</option><option value="pendiente">Pendientes</option><option value="contactada">Contactadas</option><option value="confirmada">Confirmadas</option><option value="atendida">Atendidas</option><option value="cancelada">Canceladas</option></select><span id="sync-status" role="status"></span></div>
+      <div id="empty" class="empty" hidden>No existen solicitudes para este filtro.</div>
+      <div id="appointments" class="appointments"></div>
+    </section>
+  </main>
+  <template id="appointment-template">
+    <article class="appointment">
+      <div class="card-head"><div><span class="kind"></span><h2 class="patient"></h2><a class="phone" target="_blank" rel="noopener"></a></div><time class="received"></time></div>
+      <dl><div><dt>Motivo</dt><dd class="service"></dd></div><div><dt>Preferencia</dt><dd class="preference"></dd></div><div class="current-row"><dt>Cita actual</dt><dd class="current"></dd></div></dl>
+      <form class="review-form">
+        <input type="hidden" name="id">
+        <div><label>Estado<select name="estado"><option value="pendiente">Pendiente</option><option value="contactada">Contactada</option><option value="confirmada">Confirmada</option><option value="atendida">Atendida</option><option value="cancelada">Cancelada</option></select></label></div>
+        <div><label>Fecha y hora confirmada<input type="datetime-local" name="fecha_confirmada"></label></div>
+        <label class="notes">Notas internas<textarea name="notas" maxlength="1000" rows="3" placeholder="Información útil para el seguimiento"></textarea></label>
+        <div class="form-actions"><button type="submit">Guardar cambios</button><span class="save-status" role="status"></span></div>
+      </form>
+    </article>
+  </template>
+  <script src="config.js"></script><script src="panel.js"></script>
+</body>
+</html>

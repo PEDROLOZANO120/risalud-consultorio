@@ -5,10 +5,11 @@ Página web estática (HTML + CSS + JS, sin instalación).
 ## Estructura
 
 ```
-index.html      Página completa
-config.js       Datos públicos de Supabase (vacío = no guarda solicitudes)
+index.html      Página pública
+panel.html      Panel privado de revisión de citas
+config.js       Datos públicos de conexión a Supabase
 assets/         Logo, fotos y video
-supabase/       Script SQL de la tabla de solicitudes
+supabase/       Esquema, RLS y personal autorizado
 .nojekyll       Evita que GitHub Pages procese el sitio
 ```
 
@@ -27,15 +28,17 @@ El formulario y el botón de WhatsApp directo funcionan con el sitio estático. 
 
 Para recibir el formulario sin que el paciente tenga que enviar un mensaje, activa Supabase como se indica a continuación. En ese modo, se solicita el número de contacto y solo se muestra la confirmación de recepción tras un guardado satisfactorio. Los cambios de cita se registran como solicitudes para revisión del consultorio.
 
-## Guardar solicitudes de cita en Supabase
+## Guardar y revisar solicitudes en Supabase
 
 1. Crea un proyecto en [supabase.com](https://supabase.com).
-2. **SQL Editor** → pega el contenido de `supabase/schema.sql` → **Run**.
-3. **Project Settings → API**: copia *Project URL* y la clave *anon / publishable*.
-4. Pégalas en `config.js` y sube el cambio a GitHub.
-5. Las solicitudes aparecen en **Table Editor → leads**.
+2. Activa la confirmación obligatoria del correo en Authentication.
+3. **SQL Editor** → pega el contenido de `supabase/schema.sql` → **Run**. Desde la consola privada, agrega a `private.clinic_staff` el correo autorizado en minúsculas y el nombre de la odontóloga.
+4. **Project Settings → API**: copia *Project URL* y la clave *publishable*.
+5. Pégalas en `config.js` y sube el cambio a GitHub.
+6. La odontóloga entra por `panel.html`. La primera vez usa **Activar acceso por primera vez**, confirma su correo y después inicia sesión.
+7. Las solicitudes también aparecen en **Table Editor → leads**.
 
-La clave `anon` es pública por diseño. La seguridad está en la tabla: solo permite insertar, no leer.
+La clave publishable es pública por diseño. Las políticas RLS permiten al público insertar solicitudes y reservan la lectura y actualización al correo profesional autorizado.
 Nunca pongas la clave `service_role` en este repositorio.
 
 ## Datos del negocio (editar en `index.html`)

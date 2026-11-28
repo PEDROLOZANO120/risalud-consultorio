@@ -5,6 +5,6 @@
 // NUNCA pegues aquí la clave "service_role" ni la "secret".
 // Mientras estén vacíos, el formulario solo abre WhatsApp y no guarda nada.
 window.RISALUD_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: ""
+  SUPABASE_URL: "https://wwnbiijpllnoizyillbz.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_6P550qYbdjBeCN0mOxO1Cw_9B4BTbM5"
 };

@@ -105,6 +105,7 @@ form.addEventListener('submit', async event => {
   clearResponse();
   const data = validatedRequest();
   if (!data) return;
+  if (fields.website.value) return;
   retry.href = whatsappUrl(data);
   if (!directForm) {
     retry.hidden = false;
@@ -121,10 +122,16 @@ form.addEventListener('submit', async event => {
   try {
     const result = await fetch(config.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/leads', {
       method: 'POST', signal: controller.signal,
-      headers: { apikey: config.SUPABASE_ANON_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      headers: {
+        apikey: config.SUPABASE_ANON_KEY,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal'
+      },
       body: JSON.stringify(data)
     });
     if (!result.ok) throw new Error('save failed');
+    retry.href = whatsappUrl(data);
+    retry.hidden = false;
     form.reset();
     updateMode();
     statusText.textContent = 'Solicitud recibida. Risalud te escribirá por WhatsApp para confirmar el horario.';
