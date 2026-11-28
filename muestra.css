@@ -1,0 +1,22 @@
+.treatments {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:1.25rem}
+.treatment {overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fffdf7}
+.treatment summary {list-style:none;padding:0;font-weight:400}
+.treatment summary::-webkit-details-marker {display:none}
+.treatment summary:hover {text-decoration:none}
+.treatment summary:hover .toggle {text-decoration:underline}
+.treatment:focus-within {outline:2px solid var(--deep);outline-offset:2px}
+.treatment summary img {width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;display:block}
+.cardtext {display:grid;gap:.6rem;padding:1.2rem 1.35rem;color:var(--muted)}
+.cardtext strong,.cardbody h3 {font-family:'Cormorant Garamond',Georgia,serif;color:var(--deep);line-height:1.12}
+.cardtext strong {font-size:2rem}
+.toggle {display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:.65rem;margin-top:.35rem;color:var(--deep);font-weight:700}
+.toggle::after {content:'+';font-size:1.3rem}
+.treatment[open] .toggle::after {content:'−'}
+.closelabel,.treatment[open] .openlabel {display:none}
+.treatment[open] .closelabel {display:inline}
+.cardbody {padding:0 1.35rem 1.35rem}
+.cardbody h3 {font-size:1.5rem}
+.entrance {width:100%;display:block;aspect-ratio:1.7;object-fit:cover;object-position:50% 23%;border-radius:12px;margin-bottom:.7rem}
+.clinic>img {object-position:50% 30%}
+@media(max-width:880px){.treatments{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.treatments{grid-template-columns:1fr}.treatment summary img{aspect-ratio:1.9}.portrait img{height:auto;aspect-ratio:1.05;object-position:center 30%}.hero .intro{order:0}.hero .portrait{order:1}}
